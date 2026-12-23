@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+APPIMAGE="$(dirname "$0")/Grove-Studio.AppImage"
+if [[ ! -x "$APPIMAGE" ]]; then
+  echo "Grove Studio AppImage is missing. From this folder, run: npm run appimage" >&2
+  exit 1
+fi
+exec "$APPIMAGE" "$@"

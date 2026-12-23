@@ -1,0 +1,65 @@
+{
+  "name": "@grove/studio",
+  "private": true,
+  "version": "1.0.0",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "desktopName": "grove-studio.desktop",
+  "author": "Grove",
+  "description": "Build process trees that write the notes.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node ../../scripts/dev-studio.mjs",
+    "appimage": "APPIMAGE_EXTRACT_AND_RUN=1 electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "dev.grove.studio",
+    "productName": "Grove Studio",
+    "executableName": "grove-studio",
+    "artifactName": "Grove-Studio.${ext}",
+    "asar": true,
+    "npmRebuild": false,
+    "electronVersion": "35.7.5",
+    "electronDist": "../../node_modules/electron/dist",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "package.json",
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../field/dist",
+        "to": "field"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Office",
+      "synopsis": "Process trees that write the notes",
+      "executableName": "grove-studio",
+      "syncDesktopName": true
+    }
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.2.9",
+    "@fontsource/source-sans-3": "^5.2.9",
+    "@fontsource/source-serif-4": "^5.2.9",
+    "preact": "^10.27.3"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "electron": "35.7.5",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  }
+}

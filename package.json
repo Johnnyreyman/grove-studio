@@ -1,0 +1,13 @@
+{
+  "name": "grove-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Grove Studio builds process trees. Grove Field walks them and writes the notes.",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "studio": "node scripts/dev-studio.mjs",
+    "build": "npm run build -w @grove/field && npm run build -w @grove/studio",
+    "appimage": "npm run build -w @grove/field && npm run build -w @grove/studio && npm run appimage -w @grove/studio",
+    "test": "node --experimental-strip-types packages/core/src/core.test.ts"
+  }
+}

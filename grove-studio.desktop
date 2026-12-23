@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Grove Studio
+Comment=Build process trees that write the notes
+Exec=/home/johnathanr/projects/techtasker/Grove-Studio.AppImage
+Path=/home/johnathanr/projects/techtasker
+Icon=/home/johnathanr/projects/techtasker/apps/studio/build/icon.png
+Terminal=false
+Type=Application
+Categories=Office;Utility;
+StartupWMClass=Grove Studio
